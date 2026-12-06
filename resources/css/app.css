@@ -6,4 +6,26 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Konten (terang) */
+    --color-surface: #faf8ff;
+    --color-card: #ffffff;
+    --color-line: #c3c6d7;
+    --color-ink: #191b23;
+    --color-muted: #434655;
+    --color-accent: #2563eb;
+
+    /* Sidebar (gelap) */
+    --color-sidebar: #0c0e16;
+    --color-sidebar-hover: #282a32;
+    --color-sidebar-line: #434655;
+    --color-sidebar-text: #c3c6d7;
+
+    /* Status */
+    --color-ok: #15803d;
+    --color-ok-bg: #dcfce7;
+    --color-warn: #b45309;
+    --color-warn-bg: #fef3c7;
+    --color-bad: #ba1a1a;
+    --color-bad-bg: #ffdad6;
 }
