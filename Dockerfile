@@ -2,9 +2,9 @@
 FROM composer:2 AS vendor
 WORKDIR /app
 COPY composer.json composer.lock ./
-RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction --ignore-platform-reqs
+RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction --ignore-platform-req='ext-*'
 COPY . .
-RUN composer dump-autoload --optimize --no-dev --no-scripts --ignore-platform-reqs
+RUN composer dump-autoload --optimize --no-dev --no-scripts --ignore-platform-req='ext-*'
 
 # ---------- 2. CSS dan JS (Vite + Tailwind) ----------
 FROM node:22-alpine AS assets
@@ -17,7 +17,7 @@ COPY public ./public
 RUN npm run build
 
 # ---------- 3. Image akhir ----------
-FROM serversideup/php:8.3-fpm-nginx
+FROM serversideup/php:8.4-fpm-nginx
 USER root
 WORKDIR /var/www/html
 COPY --chown=www-data:www-data . .
