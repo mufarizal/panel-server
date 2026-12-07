@@ -10,7 +10,7 @@ class LoginOtp extends Model
         'user_id',
         'code_hash',
         'expires_at',
-        'attemps',
+        'attempts',
         'used_at',
         'ip_address'
     ];

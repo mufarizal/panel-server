@@ -38,12 +38,12 @@ class OtpService
             return 'Kode Sudah kedaluwarsa. Kirim Ulang Kode.';
         }
 
-        if ($otp->attemps >= self::MAX_ATTEMPTS) {
+        if ($otp->attempts >= self::MAX_ATTEMPTS) {
             return 'Terlalu banyak percobaan. Coba lagi nanti.';
         }
 
         if (! Hash::check($code, $otp->code_hash)) {
-            $otp->increment('attemps');
+            $otp->increment('attempts');
             return 'Kode yang Anda masukkan salah. Coba lagi.';
         }
 

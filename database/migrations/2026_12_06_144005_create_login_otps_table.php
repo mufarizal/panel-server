@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('code_hash');
             $table->timestamp('expires_at');
-            $table->unsignedTinyInteger('attemps')->default(0);
+            $table->unsignedTinyInteger('attempts')->default(0);
             $table->timestamp('used_at')->nullable();
             $table->string('ip_address',45)->nullable();
             $table->timestamps();
