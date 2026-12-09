@@ -81,8 +81,7 @@ class ServerStatusService
         $values = [];
         foreach (explode("\n", $raw) as $line) {
             if (preg_match('/^(\w+):\s+(\d+)\s*kB/', $line, $match)) {
-                $value[$match[1]] = (int)
-                $match[2] * 1024;
+                $values[$match[1]] = (int) $match[2] * 1024;
             }
         }
         return $values;
