@@ -13,3 +13,4 @@ tests
 AGENTS.md
 CLAUDE.md
 boost.json
+bootstrap/cache/*.php

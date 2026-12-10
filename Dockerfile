@@ -17,12 +17,24 @@ COPY public ./public
 RUN npm run build
 
 # ---------- 3. Image akhir ----------
+# ---------- 3. Image akhir ----------
 FROM serversideup/php:8.4-fpm-nginx
+
 USER root
 WORKDIR /var/www/html
+
 COPY --chown=www-data:www-data . .
+
 COPY --from=vendor --chown=www-data:www-data /app/vendor ./vendor
 COPY --from=assets --chown=www-data:www-data /app/public/build ./public/build
-RUN mkdir -p storage/framework/views storage/framework/cache/data storage/framework/sessions storage/logs bootstrap/cache \
+
+# Hapus cache lama dari environment development
+RUN rm -f bootstrap/cache/*.php \
+    && mkdir -p storage/framework/views \
+       storage/framework/cache/data \
+       storage/framework/sessions \
+       storage/logs \
+       bootstrap/cache \
     && chown -R www-data:www-data storage bootstrap/cache
+
 USER www-data
