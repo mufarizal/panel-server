@@ -39,6 +39,10 @@
                     <span class="material-symbols-outlined text-[18px]">dashboard</span>
                     Overview
                 </a>
+                <a href="{{ route('projects.index') }}"
+                    class="flex items-center gap-2 rounded px-2 py-1.5 text-sm
+                {{ request()->routeIs('projects.*') ? 'bg-sidebar-hover text-white' : 'hover:bg-sidebar-hover hover:text-white' }}">
+                    <span class="material-symbols-outlined text-[18px]">folder</span>Projects</a>
             </nav>
         </aside>
 

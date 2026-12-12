@@ -19,7 +19,7 @@
         @foreach ($cards as $card)
             <div class="rounded-lg border border-line bg-card p-4">
                 <p class="text-xs font-medium text-muted">{{ $card['label'] }}</p>
-                <p class="mt-2 text-2xl font-semibold">&mdash;</p>
+                <p class="mt-2 text-2xl font-semibold">{{ $card['value'] ?? '—' }}</p>
                 <p class="mt-1 text-xs text-muted">{{ $card['hint'] }}</p>
             </div>
         @endforeach
@@ -42,7 +42,7 @@
                     <p class="mt-2 text-2xl font-semibold">{{ $meter['percent'] }}%</p>
                     <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-surface">
                         <div class="h-full rounded-full {{ $bar[$meter['level']] }}"
-                             style="width: {{ min($meter['percent'], 100) }}%"></div>
+                            style="width: {{ min($meter['percent'], 100) }}%"></div>
                     </div>
                     <p class="mt-2 text-xs text-muted">{{ $meter['used_label'] }} dari {{ $meter['total_label'] }}</p>
                     @if (isset($meter['path']))
@@ -67,7 +67,7 @@
                 <p class="mt-2 text-2xl font-semibold">{{ $load['one'] }}</p>
                 <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-surface">
                     <div class="h-full rounded-full {{ $bar[$load['level']] }}"
-                         style="width: {{ min($load['percent'], 100) }}%"></div>
+                        style="width: {{ min($load['percent'], 100) }}%"></div>
                 </div>
                 <p class="mt-2 text-xs text-muted">5 mnt {{ $load['five'] }} &middot; 15 mnt {{ $load['fifteen'] }}</p>
                 <p class="text-xs text-muted">{{ $load['cores'] }} core</p>
