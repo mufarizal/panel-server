@@ -12,9 +12,8 @@ class DashboardController extends Controller
     public function index()
     {
         $cards = [
-            ['label' => 'Total Projects', 'hint' => 'Terisi ditahap 6'],
             ['label' => 'Aplikasi Berjalan', 'hint' => 'Terisi ditahap 7'],
-            ['label' => 'Total Projects', 'value'=> Project::count(), 'hint' => 'Terbaca dari folder Projects']
+            ['label' => 'Total Projects', 'value' => Project::count(), 'hint' => 'Terbaca dari folder Projects']
         ];
 
         return view('dashboard.index', [
