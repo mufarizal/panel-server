@@ -12,6 +12,12 @@ class Project extends Model
         'type',
         'runtime',
         'port',
+        'container_port',
         'status'
     ];
+
+    public function deployments()
+    {
+        return $this->hasMany(Deployment::class);
+    }
 }
