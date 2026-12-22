@@ -107,7 +107,7 @@ class DockerService
             'unless-stopped',
             '--memory',
             '512m',
-            '-cpus',
+            '--cpus',
             '1',
             '-p',
             '127.0.0.1:' . $hostPort . ':' . $containerPort,

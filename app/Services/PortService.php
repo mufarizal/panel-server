@@ -23,7 +23,7 @@ class PortService
         );
 
         for ($port = $min; $port <= $max; $port++) {
-            if (in_array($port, $used, true)) {
+            if (! in_array($port, $used, true)) {
                 return $port;
             }
         }
