@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Project;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Str;
+use Illuminate\Contracts\Process\ProcessResult;
 
 class DockerService
 {
@@ -60,5 +61,73 @@ class DockerService
         }
 
         return $state ===  'running' ? 'running' : 'stopped';
+    }
+
+    public function publishedPorts()
+    {
+        $result = Process::run(['docker', 'ps', '--format', '{{.Ports}}']);
+        if ($result->failed()) {
+            throw new \RuntimeException('Docker tidak bisa di hubungi: ' . trim($result->errorOutput()));
+        }
+
+        preg_match_all('/:(\d+)->/', $result->output(), $matches);
+        return array_map('intval', array_unique($matches[1]));
+    }
+
+    public function build(Project $project)
+    {
+        $path = $this->paths->resolve($project->folder);
+        return Process::path($path)->timeout(900)->run([
+            'docker',
+            'build',
+            '-t',
+            $this->name($project),
+            '--label',
+            'panel.managed=true',
+            '--label',
+            'panel.project=' .
+                $project->id,
+            '.'
+        ]);
+    }
+
+    public function run(Project $project, int $hostPort, int $containerPort)
+    {
+        return Process::timeout(60)->run([
+            'docker',
+            'run',
+            '-d',
+            '--name',
+            $this->name($project),
+            '--label',
+            'panel.managed=true',
+            '--label',
+            'panel.project=' . $project->id,
+            '--restart',
+            'unless-stopped',
+            '--memory',
+            '512m',
+            '-cpus',
+            '1',
+            '-p',
+            '127.0.0.1:' . $hostPort . ':' . $containerPort,
+            $this->name($project)
+        ]);
+    }
+
+    public function stop(Project $project)
+    {
+        if ($this->status($project) !== 'running') {
+            return null;
+        }
+
+        return Process::timeout(60)->run(['docker', 'stop', $this->name($project)]);
+    }
+    public function remove(Project $project)
+    {
+        if ($this->status($project) === 'missing') {
+            return null;
+        }
+        return Process::timeout(60)->run(['docker', 'rm', '-f', $this->name($project)]);
     }
 }
