@@ -17,10 +17,20 @@ COPY public ./public
 RUN npm run build
 
 # ---------- 3. Image akhir ----------
-# ---------- 3. Image akhir ----------
 FROM serversideup/php:8.4-fpm-nginx
 
 USER root
+
+# Samakan UID/GID user www-data dengan akun di server,
+# supaya panel membaca (dan nanti menulis) folder project sebagai akun itu.
+ARG PUID=1000
+ARG PGID=1000
+RUN docker-php-serversideup-set-id www-data $PUID:$PGID \
+    && docker-php-serversideup-set-file-permissions --owner $PUID:$PGID --service nginx
+
+# Docker CLI saja (tanpa daemon). Versi disamakan dengan daemon di server (26.x).
+COPY --from=docker:26-cli /usr/local/bin/docker /usr/local/bin/docker
+
 WORKDIR /var/www/html
 
 COPY --chown=www-data:www-data . .

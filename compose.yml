@@ -2,14 +2,21 @@ name: panelserver
 
 services:
     app:
-        build: .
+        build:
+            context: .
+            args:
+                PUID: ${PUID:-1000}
+                PGID: ${PGID:-1000}
         image: panelserver-app
         env_file: .env
         ports:
             - "127.0.0.1:20900:8080"
+        group_add:
+            - "${DOCKER_GID:-999}"
         volumes:
             - ${HOME}/backups:/host/disk:ro
             - ${HOME}/projects:${HOME}/projects:ro
+            - /var/run/docker.sock:/var/run/docker.sock
         depends_on:
             db:
                 condition: service_healthy
