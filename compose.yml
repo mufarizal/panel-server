@@ -43,5 +43,28 @@ services:
             retries: 10
         restart: unless-stopped
 
+    queue:
+        image: panelserver-app
+        pull_policy: never
+        env_file: .env
+        command:
+            [
+                "php",
+                "var/www/html/artisan",
+                "queue:work",
+                "--tries=1",
+                "--timeout=1000",
+                "--sleep=3",
+            ]
+        group_add:
+            - "${DOCKER_GID:-999}"
+        volumes:
+            - ${HOME}/projects:${HOME}/projects:ro
+            - /var/run/docker.sock:/var/run/docker.sock
+        depends_on:
+            db:
+                condition: service_healthy
+        restart: unless-stopped
+
 volumes:
     pgdata:

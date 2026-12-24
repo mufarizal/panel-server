@@ -123,6 +123,15 @@ class DockerService
 
         return Process::timeout(60)->run(['docker', 'stop', $this->name($project)]);
     }
+    public function start(Project $project)
+    {
+        if ($this->status($project) !== 'stopped') {
+            return null;
+        }
+        return Process::timeout(60)->run(['docker', 'start', $this->name(
+            $project
+        )]);
+    }
     public function remove(Project $project)
     {
         if ($this->status($project) === 'missing') {
