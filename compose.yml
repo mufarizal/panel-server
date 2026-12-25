@@ -50,7 +50,7 @@ services:
         command:
             [
                 "php",
-                "var/www/html/artisan",
+                "/var/www/html/artisan",
                 "queue:work",
                 "--tries=1",
                 "--timeout=1000",
