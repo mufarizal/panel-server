@@ -12,7 +12,7 @@ class DashboardController extends Controller
     public function index()
     {
         $cards = [
-            ['label' => 'Aplikasi Berjalan', 'hint' => 'Terisi ditahap 7'],
+            ['label' => 'Aplikasi Berjalan', 'value' => Project::where('status', 'running')->count(), 'hint' => 'Container Status Berjalan'],
             ['label' => 'Total Projects', 'value' => Project::count(), 'hint' => 'Terbaca dari folder Projects']
         ];
 

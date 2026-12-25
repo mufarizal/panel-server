@@ -3,13 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use App\Services\DockerService;
 use App\Services\ProjectScannerService;
 use Illuminate\Http\Request;
 use RuntimeException;
 
 class ProjectController extends Controller
 {
-    public function __construct(private ProjectScannerService $scanner) {}
+    public function __construct(private ProjectScannerService $scanner, private DockerService $docker) {}
 
     public function index()
     {
@@ -29,18 +30,22 @@ class ProjectController extends Controller
     {
         $error = null;
         $folder = ['path' => null, 'items' => []];
+        $canDeploy = false;
 
         try {
             $folder = $this->scanner->inspect($project->folder);
+            $canDeploy = $this->docker->canDeploy($project);
         } catch (RuntimeException $e) {
             $error =  $e->getMessage();
         }
-
 
         return view('projects.show', [
             'project' => $project,
             'folder' => $folder,
             'error' => $error,
+            'canDeploy' => $canDeploy,
+            'containerStatus' => $this->docker->status($project),
+            'deployments' => $project->deployments()->latest()->limit(10)->get()
         ]);
     }
 }
