@@ -23,5 +23,5 @@ Route::middleware('auth')->group(function () {
     Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
 
     Route::post('/projects/{project}/deployments', [DeploymentController::class, 'store'])->name('deployments.store');
-    Route::get('/projects/{deployment}', [DeploymentController::class, 'show'])->name('deployments.show');
+    Route::get('/deployments/{deployment}', [DeploymentController::class, 'show'])->name('deployments.show');
 });
