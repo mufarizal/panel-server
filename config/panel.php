@@ -12,4 +12,9 @@ return [
         'min' => 21000,
         'max' => 21999
     ],
+    'cloudflare' => [
+        'token' => env('CLOUDFLARE_API_TOKEN'),
+        'account_id' => env('CLOUDFLARE_ACCOUNT_ID'),
+        'tunnel_id' => env('CLOUDFLARE_TUNNEL_ID')
+    ]
 ];
