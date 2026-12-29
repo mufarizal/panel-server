@@ -20,4 +20,9 @@ class Project extends Model
     {
         return $this->hasMany(Deployment::class);
     }
+
+    public function domains()
+    {
+        return $this->hasMany(Domain::class);
+    }
 }

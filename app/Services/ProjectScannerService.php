@@ -34,7 +34,7 @@ class ProjectScannerService
             $project->save();
         }
 
-        Project::whereNotIn('folder', $folders)->delete();
+        Project::whereNotIn('folder', $folders)->whereDoesntHave('domains')->delete();
         return count($folders);
     }
 
