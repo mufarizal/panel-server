@@ -15,6 +15,10 @@ return [
     'cloudflare' => [
         'token' => env('CLOUDFLARE_API_TOKEN'),
         'account_id' => env('CLOUDFLARE_ACCOUNT_ID'),
-        'tunnel_id' => env('CLOUDFLARE_TUNNEL_ID')
+        'tunnel_id' => env('CLOUDFLARE_TUNNEL_ID'),
+        'protected_hostnames' => [
+            'panel-server.mufarizal.my.id',
+            'ai-server.mufarizal.my.id'
+        ],
     ]
 ];
