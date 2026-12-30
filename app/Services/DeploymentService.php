@@ -11,6 +11,15 @@ class DeploymentService
 {
     public function __construct(private DockerService $docker, private PortService $port) {}
 
+    public function syncStatuses()
+    {
+        foreach (Project::whereNotNull('port')->get() as $project) {
+            $status = $this->docker->status($project) === 'running' ? 'running' : 'stopped';
+            if ($project->status !== $status) {
+                $project->update(['status' => $status]);
+            }
+        }
+    }
     public function queue(Project $project, string $action)
     {
         $busy = $project->deployments()->whereIn('status', ['queued', 'running'])->exists();

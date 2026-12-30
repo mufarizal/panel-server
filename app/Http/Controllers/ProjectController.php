@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use App\Services\DeploymentService;
 use App\Services\DockerService;
 use App\Services\ProjectScannerService;
 use Illuminate\Http\Request;
@@ -10,7 +11,7 @@ use RuntimeException;
 
 class ProjectController extends Controller
 {
-    public function __construct(private ProjectScannerService $scanner, private DockerService $docker) {}
+    public function __construct(private ProjectScannerService $scanner, private DockerService $docker, private DeploymentService $deployments) {}
 
     public function index()
     {
@@ -20,6 +21,7 @@ class ProjectController extends Controller
         } catch (RuntimeException $e) {
             $error = $e->getMessage();
         }
+        $this->deployments->syncStatuses();
         return view('projects.index', [
             'projects' => Project::orderBy('name')->get(),
             'error' => $error
