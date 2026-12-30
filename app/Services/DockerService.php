@@ -71,7 +71,7 @@ class DockerService
         }
 
         preg_match_all('/:(\d+)->/', $result->output(), $matches);
-        return array_map('intval', array_unique($matches[1]));
+        return array_values(array_unique(array_map('intval', $matches[1])));
     }
 
     public function build(Project $project)
