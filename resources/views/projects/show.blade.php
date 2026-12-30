@@ -74,7 +74,6 @@
         @endforelse
     </div>
 
-    <h2 class="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">Riwayat</h2>
     <h2 class="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">Domain</h2>
     <div class="mb-8 rounded-lg border border-line bg-card">
         @foreach ($domains as $domain)
@@ -114,6 +113,8 @@
             @endif
         </div>
     </div>
+
+    <h2 class="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">Riwayat</h2>
     <div class="mb-8 overflow-hidden rounded-lg border border-line bg-card">
         @forelse ($deployments as $deployment)
             <a href="{{ route('deployments.show', $deployment) }}"
