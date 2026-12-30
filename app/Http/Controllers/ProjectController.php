@@ -42,6 +42,7 @@ class ProjectController extends Controller
         return view('projects.show', [
             'project' => $project,
             'folder' => $folder,
+            'domains' => $project->domains()->orderBy('hostname')->get(),
             'error' => $error,
             'canDeploy' => $canDeploy,
             'containerStatus' => $this->docker->status($project),

@@ -34,6 +34,10 @@
         <div class="mb-4 rounded-lg bg-bad-bg p-4 text-sm text-bad">{{ session('error') }}</div>
     @endif
 
+    @if (session('success'))
+        <div class="mb-4 rounded-lg bg-ok-bg p-4 text-sm text-ok">{{ session('success') }}</div>
+    @endif
+
     <div class="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div class="rounded-lg border border-line bg-card p-4">
             <p class="text-xs font-medium text-muted">Tipe</p>
@@ -71,6 +75,45 @@
     </div>
 
     <h2 class="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">Riwayat</h2>
+    <h2 class="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">Domain</h2>
+    <div class="mb-8 rounded-lg border border-line bg-card">
+        @foreach ($domains as $domain)
+            <div class="flex items-center gap-3 border-b border-line px-4 py-3 text-sm">
+                <a href="https://{{ $domain->hostname }}" target="_blank" rel="noopener"
+                    class="flex-1 truncate font-mono text-accent hover:underline">{{ $domain->hostname }}</a>
+                <span class="hidden font-mono text-xs text-muted sm:block">{{ $domain->service }}</span>
+                <form method="POST" action="{{ route('domains.destroy', $domain) }}"
+                    onsubmit="return confirm('Lepas domain {{ $domain->hostname }}?')">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="text-xs text-bad hover:underline">Lepas</button>
+                </form>
+            </div>
+        @endforeach
+
+        <div class="p-4">
+            @if ($project->port)
+                <form method="POST" action="{{ route('domains.store', $project) }}"
+                    class="flex flex-wrap items-start gap-2">
+                    @csrf
+                    <div class="min-w-0 flex-1">
+                        <input type="text" name="hostname" value="{{ old('hostname') }}"
+                            placeholder="contoh: hello.mufarizal.my.id"
+                            class="w-full rounded border border-line bg-surface px-3 py-1.5 font-mono text-sm">
+                        @error('hostname')
+                            <p class="mt-1 text-xs text-bad">{{ $message }}</p>
+                        @enderror
+                    </div>
+                    <button type="submit"
+                        class="rounded bg-accent px-3 py-1.5 text-sm font-medium text-white hover:opacity-90">
+                        Pasang domain
+                    </button>
+                </form>
+            @else
+                <p class="text-sm text-muted">Deploy project dulu untuk bisa memasang domain.</p>
+            @endif
+        </div>
+    </div>
     <div class="mb-8 overflow-hidden rounded-lg border border-line bg-card">
         @forelse ($deployments as $deployment)
             <a href="{{ route('deployments.show', $deployment) }}"
