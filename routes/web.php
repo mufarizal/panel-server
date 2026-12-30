@@ -25,6 +25,7 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/projects/{project}/deployments', [DeploymentController::class, 'store'])->name('deployments.store');
     Route::get('/deployments/{deployment}', [DeploymentController::class, 'show'])->name('deployments.show');
+    Route::post('/deployments/{deployment}/reset', [DeploymentController::class, 'reset'])->name('deployments.reset');
 
     Route::post('/projects/{project}/domains', [DomainController::class, 'store'])->name('domains.store');
     Route::delete('/domains/{domain}', [DomainController::class, 'destroy'])->name('domains.destroy');

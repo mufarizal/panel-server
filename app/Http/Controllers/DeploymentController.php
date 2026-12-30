@@ -33,4 +33,16 @@ class DeploymentController extends Controller
             'deployment' => $deployment->load('project')
         ]);
     }
+
+    public function reset(Deployment $deployment)
+    {
+        try {
+            $this->deployments->reset($deployment);
+        } catch (RuntimeException $e) {
+            //throw $th;
+            return back()->with('error', $e->getMessage());
+        }
+
+        return redirect()->route('projects.show', $deployment->project)->with('success', "Deployment #{$deployment->id} ditandai gagal, Project bisa dideploy ulang");
+}
 }

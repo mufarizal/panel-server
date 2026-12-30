@@ -15,6 +15,15 @@
         <p class="text-sm text-muted">
             Aksi: {{ $deployment->action }} &middot;
             <span class="font-medium {{ $depText[$deployment->status] ?? 'text-muted' }}">{{ $deployment->status }}</span>
+            @if (in_array($deployment->status, ['queued', 'running'], true))
+                <form method="POST" action="{{ route('deployments.reset', $deployment) }}" class="mt-3"
+                    onsubmit="return confirm('Tandai deployment ini gagal? Pakai hanya kalau benar-benar nyangkut.')">
+                    @csrf
+                    <button type="submit" class="rounded border border-line bg-card px-3 py-1.5 text-sm hover:bg-surface">
+                        Tandai gagal
+                    </button>
+                </form>
+            @endif
         </p>
     </div>
 

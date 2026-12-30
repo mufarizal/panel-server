@@ -20,6 +20,16 @@ class DeploymentService
             }
         }
     }
+
+    public function reset(Deployment $deployment)
+    {
+        if (!in_array($deployment->status, ['queued', 'running'], true)) {
+            throw new RuntimeException('Deployment ini sudah selesai, tidak perlu melakukan reset');
+        }
+
+        $this->log($deployment, 'Direset Manual dari Panel');
+        $deployment->update(['status' => 'failed', 'finished_at' => now()]);
+    }
     public function queue(Project $project, string $action)
     {
         $busy = $project->deployments()->whereIn('status', ['queued', 'running'])->exists();
@@ -36,6 +46,9 @@ class DeploymentService
 
     public function run(Deployment $deployment)
     {
+        if ($deployment->status !== 'queued') {
+            return;
+        }
         $project = $deployment->project;
         $deployment->update(['status' => 'running']);
 
@@ -47,10 +60,10 @@ class DeploymentService
                 default => throw new RuntimeException('Aksi Tidak Dikenal: ' . $deployment->action)
             };
 
-            $deployment->update(['status' => 'success', 'finished_at' => now()]);
+            $this->finish($deployment, 'success');
         } catch (\Throwable $e) {
             $this->log($deployment, 'GAGAL: ' . $e->getMessage());
-            $deployment->update(['status' => 'failed', 'finished_at' => now()]);
+            $this->finish($deployment, 'failed');
         }
     }
 
@@ -129,5 +142,14 @@ class DeploymentService
     private function log(Deployment $deployment, string $text)
     {
         $deployment->update(['log' => $deployment->log . $text . "\n"]);
+    }
+
+    private function finish(Deployment $deployment, string $status)
+    {
+        if ($deployment->fresh()->status !== 'running') {
+            return;
+        }
+
+        $deployment->update(['status' => $status, 'finished_at' => now()]);
     }
 }
